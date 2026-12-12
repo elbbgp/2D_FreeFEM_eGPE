@@ -1,0 +1,25 @@
+# FEM Dipolar System Solver
+
+## Overview
+
+An ongoing project developing a finite element method (FEM) solver for ultracold dipolar quantum systems using the extended Gross-Pitaevskii equation (eGPE).
+
+The project aims to provide a flexible and modular framework for simulating dipolar quantum systems, supporting both imaginary-time propagation and real-time dynamics.
+
+## Current Development
+
+The solver is under active development. Current work focuses on:
+
+- Implementing the extended Gross-Pitaevskii equation.
+- Developing imaginary-time propagation for ground-state calculations.
+- Implementing real-time dynamical evolution.
+- Supporting different meshing approaches, including adaptive meshing.
+- Investigating numerical accuracy, convergence, and computational performance.
+
+## Motivation
+
+This project aims to develop a flexible alternative to existing simulation approaches, with an emphasis on finite element methods and their potential advantages for simulating spatially structured dipolar systems.
+
+## Status
+
+**Work in progress.** Numerical methods, implementation details, and project structure are subject to change as development continues.
