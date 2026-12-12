@@ -1,0 +1,9 @@
+
+/* =========================================
+   normalization.idp
+   ========================================= */
+
+macro Normalize(u) {
+    real normPsi = int2d(Th)(u^2);
+    u = u * sqrt(targetNorm / normPsi);
+} //

@@ -1,0 +1,22 @@
+
+/* =========================================
+   energy.idp
+   ========================================= */
+
+func real ComputeEnergy() {
+
+    real E = int2d(Th)(
+        0.5*(
+            dx(psi)^2 +
+            dy(psi)^2
+        )
+        +
+        Vext*psi^2
+        +
+        0.5*psi^4*log(psi^2 + densityFloor)
+        -
+        0.25*psi^4
+    );
+
+    return E;
+}

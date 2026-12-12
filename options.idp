@@ -1,0 +1,99 @@
+/* =========================================
+   options.idp
+   ========================================= */
+
+// Propagation
+bool imaginaryTime = true;
+
+// Mesh
+bool cartesianMesh = true;
+bool adaptiveMesh = false;
+
+// Physics
+bool IncludeNonlinearity = true;
+bool IncludeExternalPotential = true;
+bool IncludeRotation = false;
+
+// Physical parameters
+
+real gammaEuler = 0.5772156649015329;
+
+// 2D scattering lengths
+real aUU = 1;
+real aDD = 1;
+real aUD = 0.1;
+
+// Calculate Delta
+real logDelta =
+    -log(aDD/aUU)*log(aDD/aUU)
+    /(2.0*log((aUD*aUD)/(aUU*aDD)));
+
+real Delta = exp(logDelta);
+
+// Calculate g
+real logUU =
+    log(aUD*sqrt(aUU*aDD)/(aUU*aUU*Delta));
+
+real logDD =
+    log(aUD*sqrt(aUU*aDD)/(aDD*aDD*Delta));
+
+real g = 4.0*pi/(logUU*logDD);
+
+// Calculate equilibrium density
+real n0 =
+    exp(-2.0*gammaEuler - 1.5)
+    /(pi*aUD*sqrt(aUU*aDD)*Delta)
+    *sqrt(4.0*pi/g);
+
+// Reference density in nonlinear logarithm
+real densityScale = n0*sqrt(exp(1.0));
+
+// ==========================================
+// Normalization
+// ==========================================
+
+real Npart = 100.0;
+real targetNorm = g*Npart;
+
+// ==========================================
+// Print calculated parameters
+// ==========================================
+
+cout << "----- Interaction Parameters -----" << endl;
+cout << "Delta        = " << Delta << endl;
+cout << "g            = " << g << endl;
+cout << "n0           = " << n0 << endl;
+cout << "densityScale = " << densityScale << endl;
+cout << "Target norm  = " << targetNorm << endl;
+cout << "----------------------------------" << endl;
+
+
+
+// Harmonic trap
+real omegaX = 1.0;
+real omegaY = 1.0;
+
+// Computational domain
+real xmin = -12.0;
+real xmax =  12.0;
+real ymin = -12.0;
+real ymax =  12.0;
+
+// Mesh resolution
+int nx = 120;
+int ny = 120;
+
+// Imaginary-time parameters
+real dtau = 0.0001;
+int maxIter = 20000;
+real tolerance = 1.e-9;
+
+// Initial Gaussian width
+real sigmaX = 1.0;
+real sigmaY = 1.0;
+
+// Numerical regularization for logarithm
+real densityFloor = 1.e-14;
+
+// Output
+int outputInterval = 100;

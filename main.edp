@@ -1,0 +1,78 @@
+/* =========================================
+   main.edp
+   ========================================= */
+
+// Configuration
+include "options.idp";
+
+// Mesh
+include "Mesh/CartesianMesh.idp";
+
+// Finite-element space
+fespace Vh(Th,P1);
+
+// Wavefunction and auxiliary fields
+Vh psi;
+Vh psiNew;
+Vh v;
+Vh nOld;
+
+// Hamiltonian
+include "Hamiltonian/Hamiltonian.idp";
+
+// Utilities
+include "Utilities/Normalise.idp";
+include "Utilities/Energy.idp";
+
+
+// =========================================
+// Initial wavefunction
+// =========================================
+
+// Gaussian initial guess
+
+psi = exp(
+    -0.5*(
+        x^2/sigmaX^2 +
+        y^2/sigmaY^2
+    )
+);
+
+// Normalize
+Normalize(psi);
+
+// =========================================
+// Imaginary-time propagation
+// =========================================
+
+include "Propagation/ImaginaryTime.idp";
+
+
+// =========================================
+// Save final state
+// =========================================
+
+ofstream stateFile("groundstate.dat");
+
+for(int j=0; j<=ny; j++) {
+
+    real yy = ymin +
+        (ymax-ymin)*j/ny;
+
+    for(int i=0; i<=nx; i++) {
+
+        real xx = xmin +
+            (xmax-xmin)*i/nx;
+
+        stateFile
+            << xx << " "
+            << yy << " "
+            << psi(xx,yy) << endl;
+    }
+
+    stateFile << endl;
+}
+
+// stateFile.close();
+
+cout << "Ground state saved." << endl;

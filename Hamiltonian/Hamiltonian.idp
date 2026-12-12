@@ -1,0 +1,10 @@
+
+/* =========================================
+   hamiltonian.idp
+   ========================================= */
+
+include "Hamiltonian/Terms/Kinetic.idp";
+include "Hamiltonian/Terms/Potential.idp";
+include "Hamiltonian/Terms/Nonlinearity.idp";
+
+macro HamiltonianTerm(u,v) ( KineticTerm(u,v) + PotentialTerm(u,v) + InteractionTerm(u,v) ) //

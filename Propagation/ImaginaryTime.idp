@@ -1,0 +1,45 @@
+
+
+problem ImaginaryStep(psiNew,v,solver=UMFPACK)
+    =
+    int2d(Th)( (1.0/dtau)*psiNew*v + HamiltonianTerm(psiNew,v) ) - int2d(Th)( (1.0/dtau)*psi*v ) + on(1,2,3,4,psiNew=0);
+
+    ofstream logFile("imaginary_time.log");
+
+for (int iter = 0; iter < maxIter; iter++)
+{
+    // Update nonlinear Hamiltonian coefficients
+    UpdateInteraction;
+
+    // Backward Euler step
+    ImaginaryStep;
+
+    // Update wavefunction
+    psi = psiNew;
+
+    // Normalize
+    real normPsi = int2d(Th)(psi^2);
+    psi = psi*sqrt(targetNorm/normPsi);
+
+    // Calculate relative change
+    real relativeChange =
+        sqrt(int2d(Th)((psiNew-psi)^2)/targetNorm);
+
+    nOld = psi^2;
+    plot(nOld, fill=true, value=true, wait=false);
+
+    // Log and visualize
+    if (iter % outputInterval == 0)
+    {
+        cout << "Iteration: " << iter
+             << "  Norm: " << int2d(Th)(psi^2)
+             << "  Change: " << relativeChange
+             << endl;
+    }
+
+    if (relativeChange < tolerance)
+    {
+        cout << "Converged at iteration " << iter << endl;
+        break;
+    }
+}

@@ -1,0 +1,18 @@
+
+/* =========================================
+   interaction.idp
+   ========================================= */
+
+// Wnl represents |psi|^2*ln(|psi|^2)
+// evaluated using the previous iteration.
+
+Vh Wnl;
+
+macro UpdateInteraction() {
+    nOld = psi^2;
+    Wnl = g*nOld*log((nOld + densityFloor)/densityScale);
+} //
+
+macro InteractionTerm(u,v) (
+    Wnl*u*v
+) //

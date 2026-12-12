@@ -1,0 +1,14 @@
+
+/* =========================================
+   potential.idp
+   ========================================= */
+
+Vh Vext;
+
+if (IncludeExternalPotential) {
+    Vext = 0.5*( omegaX^2*x^2 + omegaY^2*y^2 );
+} else {
+   Vext = 0.0;
+}
+
+macro PotentialTerm(u,v) (Vext*u*v) //

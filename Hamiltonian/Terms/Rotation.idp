@@ -1,0 +1,11 @@
+Vh = R;
+
+if(IncludeRotation) {
+
+} else{
+    R=0;
+}
+
+macro RotationTerm(u,v) (
+    1i*Omega*(x*(dy(u)*v) - y*(dx(u)*v))
+) //
